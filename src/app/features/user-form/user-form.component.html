@@ -1,0 +1,68 @@
+<h2 mat-dialog-title>
+  <mat-icon>{{ isEdit ? 'edit' : 'person_add' }}</mat-icon>
+  {{ isEdit ? 'Editar Usuário' : 'Novo Usuário' }}
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="user-form" autocomplete="off">
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nome completo</mat-label>
+      <input matInput formControlName="name" placeholder="Ex: Maria da Silva" />
+      <mat-icon matSuffix>person</mat-icon>
+      <mat-error>{{ getError('name') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>E-mail</mat-label>
+      <input matInput type="email" formControlName="email" placeholder="Ex: maria@email.com" />
+      <mat-icon matSuffix>email</mat-icon>
+      <mat-error>{{ getError('email') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>CPF</mat-label>
+      <input matInput formControlName="cpf" placeholder="000.000.000-00" maxlength="14" />
+      <mat-icon matSuffix>badge</mat-icon>
+      <mat-error>{{ getError('cpf') }}</mat-error>
+    </mat-form-field>
+
+    <div class="phone-row">
+      <mat-form-field appearance="outline" class="phone-field">
+        <mat-label>Telefone</mat-label>
+        <input matInput formControlName="phone" placeholder="(00) 00000-0000" />
+        <mat-icon matSuffix>phone</mat-icon>
+        <mat-error>{{ getError('phone') }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="phone-type-field">
+        <mat-label>Tipo</mat-label>
+        <mat-select formControlName="phoneType">
+          @for (type of phoneTypes; track type.value) {
+            <mat-option [value]="type.value">{{ type.label }}</mat-option>
+          }
+        </mat-select>
+        <mat-error>{{ getError('phoneType') }}</mat-error>
+      </mat-form-field>
+    </div>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button type="button" (click)="onCancel()">Cancelar</button>
+
+  <button
+    mat-flat-button
+    color="warn"
+    type="button"
+    [disabled]="form.invalid || (saving$ | async)"
+    (click)="onSubmit()"
+  >
+    @if (saving$ | async) {
+      <mat-spinner diameter="20"></mat-spinner>
+    } @else {
+      {{ isEdit ? 'Salvar alterações' : 'Cadastrar' }}
+    }
+  </button>
+</mat-dialog-actions>

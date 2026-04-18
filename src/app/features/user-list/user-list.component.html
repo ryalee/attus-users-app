@@ -1,0 +1,104 @@
+<div class="app-container">
+
+  <!-- Header -->
+  <header class="page-header">
+    <div class="header-left">
+      <h1>Usuários</h1>
+      <span class="subtitle">Gerencie os usuários cadastrados</span>
+    </div>
+
+    <button
+      mat-fab
+      color="warn"
+      aria-label="Novo usuário"
+      matTooltip="Novo usuário"
+      (click)="openCreateDialog()"
+      class="fab-new"
+    >
+      <mat-icon>add</mat-icon>
+    </button>
+  </header>
+
+  <!-- Search -->
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-label>Buscar por nome</mat-label>
+    <input matInput [formControl]="searchControl" placeholder="Digite o nome..." />
+    <mat-icon matPrefix>search</mat-icon>
+    @if (searchControl.value) {
+      <button mat-icon-button matSuffix (click)="searchControl.setValue('')" aria-label="Limpar">
+        <mat-icon>close</mat-icon>
+      </button>
+    }
+  </mat-form-field>
+
+  <!-- Loading -->
+  @if (loading$ | async) {
+    <div class="state-container">
+      <mat-spinner diameter="48"></mat-spinner>
+      <p>Carregando usuários...</p>
+    </div>
+  }
+
+  <!-- Error -->
+  @if ((error$ | async) && !(loading$ | async)) {
+    <div class="state-container error">
+      <mat-icon>error_outline</mat-icon>
+      <p>{{ error$ | async }}</p>
+      <button mat-stroked-button color="warn" (click)="retry()">
+        <mat-icon>refresh</mat-icon>
+        Tentar novamente
+      </button>
+    </div>
+  }
+
+  <!-- User Cards -->
+  @if (!(loading$ | async) && !(error$ | async)) {
+    @if ((users$ | async)?.length === 0) {
+      <div class="state-container empty">
+        <mat-icon>group_off</mat-icon>
+        <p>Nenhum usuário encontrado.</p>
+      </div>
+    } @else {
+      <div class="user-grid">
+        @for (user of (users$ | async) ?? []; track trackByUserId($index, user)) {
+          <mat-card class="user-card" appearance="outlined">
+            <mat-card-header>
+              <div mat-card-avatar class="user-avatar">
+                {{ user.name.charAt(0).toUpperCase() }}
+              </div>
+              <mat-card-title>{{ user.name }}</mat-card-title>
+              <mat-card-subtitle>{{ user.email }}</mat-card-subtitle>
+            </mat-card-header>
+
+            <mat-card-content>
+              <div class="user-info">
+                <div class="info-row">
+                  <mat-icon>badge</mat-icon>
+                  <span>{{ user.cpf }}</span>
+                </div>
+                <div class="info-row">
+                  <mat-icon>phone</mat-icon>
+                  <span>{{ user.phone }}</span>
+                  <mat-chip class="phone-chip">{{ phoneTypeLabel(user.phoneType) }}</mat-chip>
+                </div>
+              </div>
+            </mat-card-content>
+
+            <mat-card-actions align="end">
+              <button
+                mat-stroked-button
+                color="primary"
+                (click)="openEditDialog(user)"
+                aria-label="Editar usuário"
+              >
+                <mat-icon>edit</mat-icon>
+                Editar
+              </button>
+            </mat-card-actions>
+          </mat-card>
+        }
+      </div>
+    }
+  }
+
+</div>

@@ -1,0 +1,58 @@
+h2[mat-dialog-title] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #212121;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+mat-dialog-content {
+  padding-top: 16px !important;
+  min-width: 420px;
+
+  @media (max-width: 480px) {
+    min-width: unset;
+  }
+}
+
+.user-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  mat-form-field {
+    width: 100%;
+  }
+}
+
+.phone-row {
+  display: flex;
+  gap: 12px;
+
+  .phone-field {
+    flex: 1;
+  }
+
+  .phone-type-field {
+    width: 140px;
+  }
+}
+
+mat-dialog-actions {
+  padding: 16px 0 0;
+  gap: 8px;
+
+  button[mat-flat-button] {
+    min-width: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  mat-spinner {
+    display: inline-block;
+  }
+}
